@@ -126,13 +126,17 @@ Wait a few minutes for data to appear.
 
 Open **CloudWatch → Dashboards**. API latency and Lambda duration are high, while errors stay at zero.
 
-![Dashboard with a 5 second delay](docs/images/dashboard-5s.png)
+**Dashboard: 5-second delay**
+
+![Dashboard: 5-second delay](docs/images/aws-cw-dashboard-delay-5s-1.png)
+
+**Metrics Insights: 5-second delay**
+
+![Metrics Insights, 5-second delay](docs/images/aws-metrics-insight-delay-5s-1s.png)
 
 ### 2. Traces: where is the time going?
 
 Open **CloudWatch → Traces** and select a slow `DELETE` request. The `## delete_validation_process` subsegment takes almost all the time.
-
-![X-Ray trace with a 5 second delay](docs/images/trace-5s.png)
 
 ### 3. Logs: why?
 
@@ -145,7 +149,11 @@ fields @timestamp, orderId, duration_ms
 | limit 20
 ```
 
-![Logs Insights result](docs/images/logs-5s.png)
+**Logs Insights: 5-second delay**
+
+![Logs Insights: 5-second delay](docs/images/aws-log-insight-delay-5s-1.png)
+
+![Logs Insights: 5-second delay (2)](docs/images/aws-log-insight-delay-5s-2.png)
 
 ## Compare with a 1-second delay
 
@@ -156,7 +164,19 @@ bash test.sh
 
 Check the same dashboard, trace and query. The subsegment should drop to about 1 second.
 
-![X-Ray trace with a 1 second delay](docs/images/trace-1s.png)
+**Dashboard: 1-second delay**
+
+![Dashboard: 1-second delay](docs/images/aws-cw-dashboard-delay-1s-1.png)
+
+**Metrics Insights: 1-second delay**
+
+![Metrics Insights: 1-second delay](docs/images/aws-metrics-insight-delay-1s-1.png)
+
+**Logs Insights: 1-second delay**
+
+![Logs Insights: 1-second delay](docs/images/aws-log-insight-delay-1s-1.png)
+
+![Logs Insights: 1-second delay (2)](docs/images/aws-log-insight-delay-1s-2.png)
 
 ## Alternative: deploy with the AWS console
 
