@@ -74,8 +74,8 @@ With `AWS_PROFILE` set, every `cdk` command below uses that account and Region. 
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/1983shiv/Tracing-a-Slow-API-on-AWS-CDK-TypeScript-.git
+cd Tracing-a-Slow-API-on-AWS-CDK-TypeScript-
 npm install
 ```
 
@@ -130,6 +130,7 @@ Open **CloudWatch → Dashboards**. API latency and Lambda duration are high, wh
 
 ![Dashboard: 5-second delay](docs/images/aws-cw-dashboard-delay-5s-1.png)
 
+
 **Metrics Insights: 5-second delay**
 
 ![Metrics Insights, 5-second delay](docs/images/aws-metrics-insight-delay-5s-1s.png)
@@ -137,6 +138,11 @@ Open **CloudWatch → Dashboards**. API latency and Lambda duration are high, wh
 ### 2. Traces: where is the time going?
 
 Open **CloudWatch → Traces** and select a slow `DELETE` request. The `## delete_validation_process` subsegment takes almost all the time.
+
+![X-Ray trace map](docs/images/aws-xray-trace-map.png)
+![X-Ray trace with a 5-second delay](docs/images/aws-xray-trace-delay-5s-1.png)
+
+*`delete_validation_process` takes about 5 seconds of the request.*
 
 ### 3. Logs: why?
 
@@ -157,6 +163,10 @@ fields @timestamp, orderId, duration_ms
 
 ## Compare with a 1-second delay
 
+![X-Ray trace with a 1-second delay](docs/images/aws-xray-trace-delay-1s-1.png)
+
+*After lowering the delay, the same subsegment takes about 1 second.*
+
 ```bash
 cdk deploy -c delay=1
 bash test.sh
@@ -170,7 +180,7 @@ Check the same dashboard, trace and query. The subsegment should drop to about 1
 
 **Metrics Insights: 1-second delay**
 
-![Metrics Insights: 1-second delay](docs/images/aws-metrics-insight-delay-1s-1.png)
+![X-Ray trace with a 1-second delay](docs/images/aws-xray-trace-delay-1s-1.png)
 
 **Logs Insights: 1-second delay**
 
